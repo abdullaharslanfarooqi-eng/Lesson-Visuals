@@ -28,13 +28,13 @@ h2{font-size:21px;margin:38px 0 6px}h3{font-size:16px;margin:18px 0 4px;color:#b
 <h1>Arslan's Classroom</h1>
 <a class="open" href="https://script.google.com/a/macros/snsep.org/s/AKfycbyr4HiK2VZ-bntOagwSQfCQdUWf4zIzp2yvPkOZZPFAZJXzGBk7xcGh7oPYlIssYyHJ/exec">Open the classroom</a>
 <h2>Add the app icon to your phone</h2>
-<section id="ios"><h3>iPhone or iPad (Safari)</h3><ol><li>Stay on this page.</li><li>Tap the Share button.</li><li>Tap Add to Home Screen, then Add.</li></ol></section>
+<section id="ios"><h3>iPhone or iPad (Safari)</h3><ol><li>Tap the white button above. The classroom opens.</li><li>Tap the Share button (a square with an arrow).</li><li>Tap Add to Home Screen. Keep Open as Web App on.</li><li>Tap Add.</li></ol></section>
 <section id="android"><h3>Android (Chrome)</h3><ol><li>Stay on this page.</li><li>Tap the three dots at the top.</li><li>Tap Add to Home screen, then Add.</li></ol></section>
 </main>
 <script>
 const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
 if (ios) document.getElementById('android').hidden = true; if (and) document.getElementById('ios').hidden = true;
-history.replaceState(null, '', './?go=1');      // the saved icon then opens the classroom at once
+if (!ios) history.replaceState(null, '', './?go=1');      // the saved icon then opens the classroom at once
 </script>
 </body>
 </html>
