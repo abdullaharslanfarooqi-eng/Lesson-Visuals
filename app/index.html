@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classroom</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#53248f">
+<meta name="apple-mobile-web-app-title" content="Classroom">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script>
+/* opened from the phone's home screen: go straight to the classroom */
+const APP = 'https://script.google.com/a/macros/snsep.org/s/AKfycbyr4HiK2VZ-bntOagwSQfCQdUWf4zIzp2yvPkOZZPFAZJXzGBk7xcGh7oPYlIssYyHJ/exec';
+if (new URLSearchParams(location.search).has('go')) location.replace(APP);
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;min-height:100dvh;background:#53248f;color:#fff;font:17px/1.5 -apple-system,"Segoe UI",Roboto,system-ui,sans-serif;display:grid;place-items:center;padding:28px 22px}
+main{width:min(430px,100%)}img{width:104px;height:104px;display:block}h1{font-size:40px;line-height:1.05;letter-spacing:-.03em;margin:22px 0 24px}
+a.open{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:28px;background:#fff;color:#53248f;font-weight:700;font-size:18px;text-decoration:none}
+h2{font-size:21px;margin:38px 0 6px}h3{font-size:16px;margin:18px 0 4px;color:#a9ece0}ol{margin:0;padding-left:22px}li{padding:3px 0}
+</style>
+</head>
+<body>
+<main>
+<img src="icon-512.png" alt="">
+<h1>Arslan's Classroom</h1>
+<a class="open" href="https://script.google.com/a/macros/snsep.org/s/AKfycbyr4HiK2VZ-bntOagwSQfCQdUWf4zIzp2yvPkOZZPFAZJXzGBk7xcGh7oPYlIssYyHJ/exec">Open the classroom</a>
+<h2>Put it on your phone</h2>
+<section id="ios"><h3>iPhone or iPad (Safari)</h3><ol><li>Stay on this page.</li><li>Tap the Share button.</li><li>Tap Add to Home Screen, then Add.</li></ol></section>
+<section id="android"><h3>Android (Chrome)</h3><ol><li>Stay on this page.</li><li>Tap the three dots at the top.</li><li>Tap Add to Home screen, then Add.</li></ol></section>
+</main>
+<script>
+const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Mac/.test(ua) && navigator.maxTouchPoints > 1), and = /Android/.test(ua);
+if (ios) document.getElementById('android').hidden = true; if (and) document.getElementById('ios').hidden = true;
+history.replaceState(null, '', './?go=1');      // the saved icon then opens the classroom at once
+</script>
+</body>
+</html>
